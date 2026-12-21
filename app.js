@@ -17,7 +17,7 @@ x.globalCompositeOperation='destination-out';let d=0;const m=v=>{if(!d)return;co
 c.onpointerdown=v=>{d=1;m(v)};c.onpointermove=m;addEventListener('pointerup',()=>d=0)})}
 else{const v=e('div','cover'),open=()=>v.classList.add('open');
 if(s.g=='tap'){const b=e('button','','🎁 Tap to open');b.onclick=open;v.append(b)}
-else{v.append(e('span','','Enter the secret code'));const i=e('input');i.setAttribute('aria-label','Secret code');const b=e('button','','Unlock');
+else{v.append(e('span','','Enter the reveal code'));const i=e('input');i.setAttribute('aria-label','Reveal code');const b=e('button','','Unlock');
 b.onclick=()=>i.value.trim().toLowerCase()==(s.gc||'').trim().toLowerCase()?open():(i.value='',i.placeholder='Try again');v.append(i,b)}w.append(v)}return w}
 function draw(){const b=$('#card'),h=s.t==TH.length-1?['',`linear-gradient(160deg,${s.cb},${s.cb2})`,s.ca,s.ct,'✨']:TH[s.t];b.style.cssText=`--bg:${h[1]};--ac:${h[2]};--tx:${h[3]};--fm:${['Cormorant Garamond,Georgia,serif','Caveat,cursive','DM Sans,sans-serif'][s.fn|0]}`;b.dataset.f=s.fn|0;b.innerHTML='';
 for(let i=0;i<14;i++){const f=e('span','fx',FX);f.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*8}s`;b.append(f)}
