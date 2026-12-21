@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "name": "wishbox",
+  "version": "1.0.0",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
