@@ -1,8 +1,9 @@
 (()=>{const K=document.body.dataset.k;if(!K)return;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const TH={christmas:[['Pine & Gold','linear-gradient(160deg,#142a20,#264a38)','#e2c26d','#f6efdc','🎄'],['Ivory Snow','linear-gradient(160deg,#f7f2e8,#e6dcc8)','#9b1c2e','#2a2220','❄️'],['Ruby Velvet','linear-gradient(160deg,#3a1822,#5c2a37)','#f0d28a','#fbeee0','🎁']],
-newyear:[['Midnight Champagne','linear-gradient(160deg,#171a2e,#2b2f52)','#e2c26d','#f6f1e4','🥂'],['Silver Frost','linear-gradient(160deg,#eef0f5,#cfd4e2)','#2b3a7a','#1b1f33','✨'],['Rose Gold','linear-gradient(160deg,#2a1217,#5a2a33)','#f2c2a0','#fbece4','🎆']]}[K];
-TH.push(['Your colors','','','','✨']);const FX=K=='christmas'?'❄':'✦',ST=K=='christmas'?['🎄','⭐','🎅','🦌','🔔','🕯️']:['🥂','🎆','✨','🍾','🎇','🕛'];
+newyear:[['Midnight Champagne','linear-gradient(160deg,#171a2e,#2b2f52)','#e2c26d','#f6f1e4','🥂'],['Silver Frost','linear-gradient(160deg,#eef0f5,#cfd4e2)','#2b3a7a','#1b1f33','✨'],['Rose Gold','linear-gradient(160deg,#2a1217,#5a2a33)','#f2c2a0','#fbece4','🎆'],],
+general:[['Warm & Golden','linear-gradient(145deg,#33251b,#70502f)','#e8c27b','#fff1db','💛'],['Blush Letter','linear-gradient(145deg,#492b35,#87515e)','#f2c5b8','#fff0eb','💌'],['Sky & Wishes','linear-gradient(145deg,#20364a,#456783)','#d6e8f4','#f5f8ff','✨'],['Garden Note','linear-gradient(145deg,#203b2d,#42634b)','#d6dba4','#f4f2df','🌿']]}[K];
+TH.push(['Your colors','','','','✨']);const FX=K=='christmas'?'❄':K=='newyear'?'✦':'✧',ST=K=='christmas'?['🎄','⭐','🎅','🦌','🔔','🕯️']:K=='newyear'?['🥂','🎆','✨','🍾','🎇','🕛']:['💛','💌','🌷','🌿','⭐','🎁'];
 const D={cb:'#2e2230',cb2:'#4a3347',ca:'#f0c987',ct:'#f7efe6',fn:0,p:'',t:0,to:'',m:'',f:'',st:'',g:'none',gt:'',gc:'',u:'',snd:0};let s={...D},photo='',ac,iv;
 const e=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
 function snd(on){clearInterval(iv);if(!on)return;ac=ac||new AudioContext();const n=[523,587,659,784,880,1047];
@@ -60,7 +61,7 @@ const w=1080,h=1350,c=document.createElement('canvas');c.width=w;c.height=h;cons
 const theme=s.t===TH.length-1?['',s.cb,s.cb2,s.ca,s.ct]:[...TH[s.t]];
 const colors=String(theme[1]||'').match(/#[0-9a-f]{6}/gi)||[];const bg=x.createLinearGradient(0,0,w,h);bg.addColorStop(0,colors[0]||'#241b18');bg.addColorStop(1,colors[1]||theme[2]||'#563c2c');x.fillStyle=bg;x.fillRect(0,0,w,h);
 x.strokeStyle=theme[3]||'#e4c27a';x.lineWidth=5;x.strokeRect(38,38,w-76,h-76);x.strokeRect(55,55,w-110,h-110);
-x.textAlign='center';x.fillStyle=theme[3]||'#e4c27a';x.font='72px Georgia';x.fillText(K==='christmas'?'Merry Christmas':'Happy New Year',w/2,235);
+x.textAlign='center';x.fillStyle=theme[3]||'#e4c27a';x.font='72px Georgia';x.fillText(K==='christmas'?'Merry Christmas':K==='newyear'?'Happy New Year':'A card for you',w/2,235);
 x.font='44px Georgia';x.fillStyle=theme[4]||'#fff4e5';if(s.to)x.fillText('Dear '+s.to+',',w/2,345);
 let fontSize=42,lines=[];const wrapMessage=()=>{x.font=fontSize+'px Georgia';lines=[];let line='';for(const word of (s.m||'A little wish, made just for you.').split(/\s+/)){const candidate=(line+' '+word).trim();if(line&&x.measureText(candidate).width>w-180){lines.push(line);line=word}else line=candidate}if(line)lines.push(line)};wrapMessage();while(lines.length>7&&fontSize>28){fontSize-=2;wrapMessage()}x.font=fontSize+'px Georgia';let yy=470;for(const line of lines.slice(0,7)){x.fillText(line,w/2,yy);yy+=fontSize*1.35}
 if(s.p){const im=new Image();im.src=s.p;await new Promise((ok,no)=>{im.onload=ok;im.onerror=no});x.save();x.beginPath();x.arc(w/2,yy+115,100,0,Math.PI*2);x.clip();x.drawImage(im,w/2-100,yy+15,200,200);x.restore();yy+=260}
