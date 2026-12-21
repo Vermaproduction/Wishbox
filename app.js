@@ -58,7 +58,7 @@ imageBtn.type='button';imageBtn.style.marginTop='10px';$('#share').insertAdjacen
 imageBtn.onclick=async()=>{try{
 const w=1080,h=1350,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
 const theme=s.t===TH.length-1?['',s.cb,s.cb2,s.ca,s.ct]:[...TH[s.t]];
-const bg=x.createLinearGradient(0,0,w,h);bg.addColorStop(0,theme[1]||'#241b18');bg.addColorStop(1,theme[2]||'#563c2c');x.fillStyle=bg;x.fillRect(0,0,w,h);
+const colors=String(theme[1]||'').match(/#[0-9a-f]{6}/gi)||[];const bg=x.createLinearGradient(0,0,w,h);bg.addColorStop(0,colors[0]||'#241b18');bg.addColorStop(1,colors[1]||theme[2]||'#563c2c');x.fillStyle=bg;x.fillRect(0,0,w,h);
 x.strokeStyle=theme[3]||'#e4c27a';x.lineWidth=5;x.strokeRect(38,38,w-76,h-76);x.strokeRect(55,55,w-110,h-110);
 x.textAlign='center';x.fillStyle=theme[3]||'#e4c27a';x.font='72px Georgia';x.fillText(K==='christmas'?'Merry Christmas':'Happy New Year',w/2,235);
 x.font='44px Georgia';x.fillStyle=theme[4]||'#fff4e5';if(s.to)x.fillText('Dear '+s.to+',',w/2,345);
@@ -75,4 +75,4 @@ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share
 else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wishbox-card.png';a.click();URL.revokeObjectURL(a.href);$('#ok').textContent='Card image saved. Share it in WhatsApp, and copy the interactive link above.'}
 }catch(err){$('#ok').textContent='Could not create the image on this device. Please use Get share link.'}};
 }
-addEventListener('hashchange',()=>location.hash.startsWith('#c=')&&location.reload())})();
+addEventListener('hashchange',()=>((location.hash.startsWith('#c=')||location.hash.startsWith('#z='))&&location.reload()))})();
