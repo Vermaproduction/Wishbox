@@ -90,7 +90,6 @@ module.exports = async function handler(req, res) {
         access: 'private',
         addRandomSuffix: false,
         contentType: 'application/json; charset=utf-8',
-        ttlDays: 30
       });
       return json(res, 201, { id, expiresInDays: 30 });
     } catch {
