@@ -62,7 +62,7 @@ const bg=x.createLinearGradient(0,0,w,h);bg.addColorStop(0,theme[1]||'#241b18');
 x.strokeStyle=theme[3]||'#e4c27a';x.lineWidth=5;x.strokeRect(38,38,w-76,h-76);x.strokeRect(55,55,w-110,h-110);
 x.textAlign='center';x.fillStyle=theme[3]||'#e4c27a';x.font='72px Georgia';x.fillText(K==='christmas'?'Merry Christmas':'Happy New Year',w/2,235);
 x.font='44px Georgia';x.fillStyle=theme[4]||'#fff4e5';if(s.to)x.fillText('Dear '+s.to+',',w/2,345);
-const lines=(s.m||'A little wish, made just for you.').match(/.{1, thirty}/g)||[s.m||'A little wish, made just for you.'];
+const words=(s.m||'A little wish, made just for you.').split(/\\s+/);const lines=[];let line='';for(const word of words){if((line+' '+word).trim().length>30&&line){lines.push(line);line=word}else line=(line+' '+word).trim()}if(line)lines.push(line);
 x.font='48px Georgia';let yy=470;for(const line of lines.slice(0,5)){x.fillText(line,w/2,yy);yy+=68}
 if(s.p){const im=new Image();im.src=s.p;await new Promise((ok,no)=>{im.onload=ok;im.onerror=no});x.save();x.beginPath();x.arc(w/2,yy+115,100,0,Math.PI*2);x.clip();x.drawImage(im,w/2-100,yy+15,200,200);x.restore();yy+=260}
 x.font='42px Georgia';x.fillText(s.st||'✦  ✨  ✦',w/2,Math.min(yy+90,1050));
